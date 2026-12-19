@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Florida 2026</title>
+  <title>Florida 2026 - Piano A &amp; Piano B</title>
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #fff5f0 0%, #e6f8f6 100%);
@@ -17,6 +17,8 @@
       --orange-light: #fff0eb;
       --tiffany-main: #00a896;
       --tiffany-light: #e6f8f6;
+      --blue-main: #1b6ca8;
+      --blue-light: #eaf4fb;
       --gradient-orange-tiffany: linear-gradient(135deg, #ff7e47 0%, #00a896 100%);
     }
 
@@ -34,11 +36,67 @@
       text-align: center;
       font-size: 24px;
       margin-top: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       background: var(--gradient-orange-tiffany);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 800;
+    }
+
+    .plan-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 22px auto;
+      max-width: 520px;
+      flex-wrap: wrap;
+    }
+
+    .plan-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: #ffffff;
+      color: #113840;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 10px rgba(0, 168, 150, 0.08);
+    }
+
+    .plan-btn.active-a {
+      background: linear-gradient(135deg, #ff7e47 0%, #ff9f68 100%);
+      color: #ffffff;
+      border-color: #ff7e47;
+    }
+
+    .plan-btn.active-b {
+      background: linear-gradient(135deg, #00a896 0%, #1b6ca8 100%);
+      color: #ffffff;
+      border-color: #00a896;
+    }
+
+    .section-badge {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-sub);
+      margin: 18px 0 10px 0;
+    }
+
+    .plan-b-banner {
+      background: var(--blue-light);
+      border-left: 5px solid var(--blue-main);
+      color: #143d59;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
     }
 
     .day-container {
@@ -59,9 +117,17 @@
       border-left-color: var(--tiffany-main);
     }
 
+    #plan-b details.day-container {
+      border-left-color: var(--blue-main);
+    }
+
+    #plan-b details.day-container:nth-of-type(even) {
+      border-left-color: var(--tiffany-main);
+    }
+
     .day-summary {
       padding: 18px 16px;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       list-style: none;
@@ -73,7 +139,7 @@
     }
 
     .day-summary span {
-      font-size: 24px;
+      font-size: 23px;
     }
 
     .day-summary::-webkit-details-marker {
@@ -111,7 +177,7 @@
     }
 
     .stop-title span:first-child {
-      font-size: 22px;
+      font-size: 21px;
       min-width: 28px;
       text-align: center;
     }
@@ -129,7 +195,7 @@
     }
 
     .stop-content {
-      padding: 18px 16px;
+      padding: 16px;
       font-size: 14px;
       color: #334e52;
       background-color: var(--card-bg);
@@ -138,7 +204,7 @@
 
     .stop-content p {
       margin-top: 0;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .stop-content p:last-of-type {
@@ -157,7 +223,7 @@
     }
 
     .links {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       gap: 16px;
       font-size: 22px;
@@ -172,15 +238,27 @@
     .links a:hover {
       transform: scale(1.2);
     }
+
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
 
   <h1>🌴 Florida 2026 ☀️</h1>
 
+  <div class="plan-switcher">
+    <button id="btn-plan-a" class="plan-btn active-a" onclick="showPlan('A')">🐚 Piano A — Golfo (27–31 dic)</button>
+    <button id="btn-plan-b" class="plan-btn" onclick="showPlan('B')">🌊 Piano B — Costa Est (Anti-Red Tide)</button>
+  </div>
+
+  <!-- ================= BASE COMUNE: 24 - 26 DICEMBRE ================= -->
+  <div class="section-badge">Base Comune • 24 – 26 Dicembre</div>
+
   <!-- GIORNO 24 DICEMBRE -->
   <details class="day-container">
-    <summary class="day-summary"><span>🎄</span> Giovedì 24 dic - Arrivo &amp; Vigilia</summary>
+    <summary class="day-summary"><span>🎄</span> Giovedì 24 dic - Arrivo, Miromar Outlets &amp; Vigilia</summary>
 
     <details class="stop-container">
       <summary class="stop-summary">
@@ -188,7 +266,7 @@
         <span class="stop-time">06:00 - 06:30</span>
       </summary>
       <div class="stop-content">
-        <p>Partenza dall'hotel La Quinta by Wyndham Miami Airport East dove avremo trascorso la notte precedente. Dopo il risveglio e la preparazione, ci sposteremo rapidamente verso il vicino aeroporto per il ritiro dell'auto a noleggio.</p>
+        <p>Partenza dall'hotel <strong>La Quinta by Wyndham Miami Airport East</strong> (notte 23–24 dic, CHF 103, cancellazione gratuita) verso il vicino aeroporto per il ritiro dell'auto a noleggio.</p>
         <p class="distance-text">Distanza: Punto di partenza</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Quinta+by+Wyndham+Miami+Airport+East%2C+3501+NW+42nd+Ave%2C+Miami%2C+FL+33142" target="_blank" title="Mappa">📍</a>
@@ -203,8 +281,8 @@
         <span class="stop-time">06:30 - 07:15</span>
       </summary>
       <div class="stop-content">
-        <p>Ritiro rapido della vettura noleggiata direttamente al Rental Car Center dell'aeroporto di Miami (MIA). Grazie al servizio prioritario Fastbreak, eviteremo le lunghe code allo sportello e potremo accedere subito al parcheggio per caricare i bagagli nel baule, avviare il navigatore e partire verso la costa del Golfo senza perdere tempo prezioso.</p>
-        <p class="distance-text">Distanza: Punto di partenza</p>
+        <p>Ritiro rapido della vettura al Rental Car Center dell'aeroporto di Miami (MIA) tramite corsia prioritaria Fastbreak, carico bagagli e partenza sulla I-75.</p>
+        <p class="distance-text">Distanza: ~2.5 mi — 8 min</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Miami+International+Airport+Rental+Car+Center%2C+3900+NW+25th+St%2C+Miami%2C+FL+33142" target="_blank" title="Mappa">📍</a>
           <a href="https://www.budget.com" target="_blank" title="Sito Ufficiale">🌐</a>
@@ -214,11 +292,11 @@
 
     <details class="stop-container">
       <summary class="stop-summary">
-        <span class="stop-title"><span>🛒</span> Walmart Supercenter</span>
+        <span class="stop-title"><span>🛒</span> Walmart Supercenter (Doral)</span>
         <span class="stop-time">07:30 - 08:15</span>
       </summary>
       <div class="stop-content">
-        <p>Prima tappa logistica fondamentale appena usciti dall'aeroporto. Acquisteremo subito l'alzatina (booster seat) per il viaggio in sicurezza di Alex, il setaccio da spiaggia (sand sifter) essenziale per la caccia ai denti di squalo, oltre a una prima capiente scorta d'acqua, snack freschi, frutta e bevande per sostenere la lunga guida sulla I-75 verso la costa occidentale.</p>
+        <p>Prima tappa logistica fondamentale: alzatina (booster seat), setaccio da spiaggia (sand sifter) per i denti di squalo, acqua, frutta e snack per il viaggio sulla I-75.</p>
         <p class="distance-text">Distanza: 5.2 mi — 10 min</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/8651+NW+13th+Terrace,+Doral,+FL+33126" target="_blank" title="Mappa">📍</a>
@@ -229,30 +307,30 @@
 
     <details class="stop-container">
       <summary class="stop-summary">
-        <span class="stop-title"><span>🍔</span> Woody's River Roo</span>
-        <span class="stop-time">11:30 - 12:45</span>
+        <span class="stop-title"><span>🛍️</span> Miromar Outlets (Estero)</span>
+        <span class="stop-time">10:15 - 12:15</span>
       </summary>
       <div class="stop-content">
-        <p>Meraviglioso e caratteristico tiki bar sul fiume Manatee, ideale per spezzare il viaggio con un pranzo rilassante. Offre un'atmosfera tropicale autentica con tavoli all'aperto, brezza fluviale e un menù ricco di specialità locali a base di pesce fresco, panini e piatti tipici americani, ideali per calarsi subito nel clima di vacanza.</p>
-        <p class="distance-text">Distanza: 215 mi — 3h 15 min</p>
+        <p>Sosta esattamente a metà viaggio (2 ore da Miami e 2 ore da St. Pete Beach). Shopping all'aperto tra laghetti e portici ombreggiati e comodo cambio d'abito prima della Messa della Vigilia.</p>
+        <p class="distance-text">Distanza: 134 mi — ~1h 54 min (via I-75 N)</p>
         <div class="links">
-          <a href="https://www.google.com/maps/place/5717+18th+St+E,+Ellenton,+FL+34222" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.woodysriverroo.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          <a href="https://maps.app.goo.gl/Vde2BkeyLrnjd7JG7" target="_blank" title="Mappa">📍</a>
+          <a href="https://www.miromaroutlets.com" target="_blank" title="Sito Ufficiale">🌐</a>
         </div>
       </div>
     </details>
 
     <details class="stop-container">
       <summary class="stop-summary">
-        <span class="stop-title"><span>🛍️</span> Ellenton Premium Outlets</span>
-        <span class="stop-time">12:50 - 14:30</span>
+        <span class="stop-title"><span>🐟</span> Doc Ford's Rum Bar &amp; Grille (Miromar Outlets)</span>
+        <span class="stop-time">12:15 - 13:15</span>
       </summary>
       <div class="stop-content">
-        <p>Tappa strategica a pochi minuti dal ristorante per fare una veloce sessione di shopping al Nike Clearance Store e approfittare delle ampie e pulite strutture del centro outlet per effettuare un comodo cambio d'abito della famiglia, sistemandosi con abiti eleganti e ordinati in vista della Messa di Natale.</p>
-        <p class="distance-text">Distanza: 1.2 mi — 4 min</p>
+        <p>Pranzo direttamente dentro Miromar Outlets senza dover spostare l'auto. Ripartenza tassativa entro le 13:15–13:30 per arrivare con margine alla Messa delle 16:00.</p>
+        <p class="distance-text">Distanza: Dentro Miromar Outlets</p>
         <div class="links">
-          <a href="https://www.google.com/maps/place/5461+Factory+Shops+Blvd,+Ellenton,+FL+34222" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.premiumoutlets.com/outlet/ellenton" target="_blank" title="Sito Ufficiale">🌐</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Doc+Ford%27s+Rum+Bar+%26+Grille+Miromar+Outlets+Estero+FL" target="_blank" title="Mappa">📍</a>
+          <a href="https://www.docfords.com" target="_blank" title="Sito Ufficiale">🌐</a>
         </div>
       </div>
     </details>
@@ -263,8 +341,8 @@
         <span class="stop-time">15:30 - 17:15</span>
       </summary>
       <div class="stop-content">
-        <p>Partecipazione alla Messa della Vigilia di Natale delle ore 16:00 in questa parrocchia a pochi passi dall'oceano. Dopo la funzione ci godiamo il tramonto sulla spiaggia e poi ci spostiamo verso John's Pass per la cena.</p>
-        <p class="distance-text">Distanza: 28.5 mi — 45 min</p>
+        <p>Trasferimento diretto sulla I-75 N e partecipazione alla <strong>Messa della Vigilia delle 16:00 (4pm)</strong>, ideale per i bambini e perfetta per uscire con il sole ancora alto verso il tramonto.</p>
+        <p class="distance-text">Distanza: 130 mi — ~1h 55 min (via I-75 N)</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/445+82nd+Ave,+St+Pete+Beach,+FL+33706" target="_blank" title="Mappa">📍</a>
           <a href="https://stjohnspetebeach.org" target="_blank" title="Sito Ufficiale">🌐</a>
@@ -278,7 +356,7 @@
         <span class="stop-time">17:15 - 17:50</span>
       </summary>
       <div class="stop-content">
-        <p>Breve sosta sulla spiaggia vicino alla chiesa (o verso John's Pass) per goderci tranquillamente il tramonto sul Golfo del Messico prima di andare a cena.</p>
+        <p>Subito dopo la Messa, breve sosta sulla spiaggia a due passi dalla chiesa per goderci tranquillamente il tramonto sul Golfo del Messico (intorno alle 17:40).</p>
         <p class="distance-text">Distanza: A pochi passi dalla chiesa</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=St+Pete+Beach+Public+Access+82nd+Ave%2C+FL" target="_blank" title="Mappa">📍</a>
@@ -292,7 +370,7 @@
         <span class="stop-time">19:00</span>
       </summary>
       <div class="stop-content">
-        <p>Cena della Vigilia di Natale alle ore 19:00 da Bubba Gump Shrimp Co. a John's Pass Village &amp; Boardwalk (al posto di Hooters, niente sosta al Publix dopo Messa).</p>
+        <p>Cena della Vigilia di Natale alle ore 19:00 da Bubba Gump Shrimp Co. a John's Pass Village &amp; Boardwalk.</p>
         <p class="distance-text">Distanza: ~5.5 mi — 15 min dalla chiesa</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/185+Boardwalk+Place+W,+Madeira+Beach,+FL+33708" target="_blank" title="Mappa">📍</a>
@@ -303,14 +381,15 @@
 
     <details class="stop-container">
       <summary class="stop-summary">
-        <span class="stop-title"><span>🏨</span> Hotel St. Pete Beach (American Legion Dr)</span>
+        <span class="stop-title"><span>🏨</span> La Quinta by Wyndham St Petersburg-Clearwater</span>
         <span class="stop-time">A seguire</span>
       </summary>
       <div class="stop-content">
-        <p>Pernottamento della Vigilia al 601 American Legion Drive, St Pete Beach, FL 33708 (2 adulti + 2 bambini di 5 e 10 anni, 1 notte, 1 camera). Check-in disponibile dalle 16:00 del 24 dic; check-out entro le 11:00 del 25 dic.</p>
-        <p class="distance-text">Distanza: ~1.5 mi — 5 min da John's Pass</p>
+        <p>Pernottamento della Vigilia (24–25 dic, <strong>CHF 78</strong>, cancellazione gratuita) a Pinellas Park, comodo per raggiungere Downtown St. Petersburg la mattina seguente.</p>
+        <p class="distance-text">Distanza: ~11 mi — 20 min da John's Pass</p>
         <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=601+American+Legion+Drive%2C+St+Pete+Beach%2C+FL+33708" target="_blank" title="Mappa">📍</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Quinta+by+Wyndham+St+Petersburg-Clearwater+Pinellas+Park+FL" target="_blank" title="Mappa">📍</a>
+          <a href="https://www.wyndhamhotels.com/laquinta" target="_blank" title="Sito Ufficiale">🌐</a>
         </div>
       </div>
     </details>
@@ -318,7 +397,7 @@
 
   <!-- GIORNO 25 DICEMBRE -->
   <details class="day-container">
-    <summary class="day-summary"><span>🎅</span> Venerdì 25 dic - St. Petersburg, Disney Springs &amp; Kissimmee</summary>
+    <summary class="day-summary"><span>🎅</span> Venerdì 25 dic - St. Petersburg, Disney Springs &amp; Orlando</summary>
 
     <details class="stop-container">
       <summary class="stop-summary">
@@ -326,8 +405,8 @@
         <span class="stop-time">08:00 - 09:45</span>
       </summary>
       <div class="stop-content">
-        <p>Sveglia, colazione, check-out rapido dall'hotel (scadenza max 11:00) e breve giro mattutino all'aperto a Downtown St. Petersburg tra St. Pete Pier e Straub Park prima di metterci in viaggio verso Orlando.</p>
-        <p class="distance-text">Distanza: ~9 mi — 20 min da St. Pete Beach</p>
+        <p>Sveglia, colazione, check-out rapido e passeggiata mattutina all'aperto a Downtown St. Petersburg tra <strong>St. Pete Pier</strong> e <strong>Straub Park</strong> prima di metterci in viaggio verso Orlando.</p>
+        <p class="distance-text">Distanza: ~10 mi — 18 min dall'hotel</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=St+Pete+Pier%2C+600+2nd+Ave+NE%2C+St+Petersburg%2C+FL+33701" target="_blank" title="Mappa">📍</a>
         </div>
@@ -340,7 +419,7 @@
         <span class="stop-time">09:45 - 11:35</span>
       </summary>
       <div class="stop-content">
-        <p>Spostamento in auto da St. Petersburg verso Orlando per arrivare in anticipo rispetto alla prenotazione del pranzo. Parcheggi più comodi per il West Side: Watermelon Lot o Orange Garage.</p>
+        <p>Spostamento verso Orlando per arrivare in anticipo rispetto al pranzo prenotato. Parcheggi consigliati per il West Side: <em>Watermelon Lot</em> o <em>Orange Garage</em>.</p>
         <p class="distance-text">Distanza: ~95 mi — 1h 35 min – 1h 45 min</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/1486+Buena+Vista+Dr,+Orlando,+FL+32830" target="_blank" title="Mappa">📍</a>
@@ -355,7 +434,7 @@
         <span class="stop-time">12:00</span>
       </summary>
       <div class="stop-content">
-        <p>Pranzo di Natale prenotato per le ore 12:00 PM presso City Works Eatery &amp; Pour House a Disney Springs (West Side).</p>
+        <p>Pranzo di Natale prenotato per le ore <strong>12:00 PM</strong> presso City Works Eatery &amp; Pour House a Disney Springs (West Side).</p>
         <p class="distance-text">Distanza: Dentro Disney Springs (West Side)</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=City+Works+Eatery+%26+Pour+House+Disney+Springs+Orlando+FL" target="_blank" title="Mappa">📍</a>
@@ -380,14 +459,14 @@
 
     <details class="stop-container">
       <summary class="stop-summary">
-        <span class="stop-title"><span>🏨</span> Baymont by Wyndham Orlando Lake Buena Vista South</span>
+        <span class="stop-title"><span>🏨</span> Baymont by Wyndham Orlando-International Dr-Universal Blvd</span>
         <span class="stop-time">Sera (Check-in)</span>
       </summary>
       <div class="stop-content">
-        <p>Check-in per la notte del 25–26 dic al 2930 Polynesian Isles Boulevard, Kissimmee, FL 34746. Camera Queen con 2 Letti Queen-size e Vista Città (Non-Fumatori) — circa CHF 99,10 (pagamento gestito dalla struttura).</p>
-        <p class="distance-text">Distanza: ~7.5 mi — 15 min da Disney Springs</p>
+        <p>Check-in per <strong>2 notti (25–27 dic, CHF 180, cancellazione gratuita)</strong>. Posizione strategica su International Drive per gli outlet, l'Auto Museum e il Kia Center del 26 dic, senza dover cambiare hotel!</p>
+        <p class="distance-text">Distanza: ~11 mi — 18 min da Disney Springs</p>
         <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=2930+Polynesian+Isles+Boulevard%2C+Kissimmee%2C+FL+34746" target="_blank" title="Mappa">📍</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Baymont+by+Wyndham+Orlando+International+Dr+Universal+Blvd+FL" target="_blank" title="Mappa">📍</a>
           <a href="https://www.wyndhamhotels.com" target="_blank" title="Sito Ufficiale">🌐</a>
         </div>
       </div>
@@ -405,7 +484,7 @@
       </summary>
       <div class="stop-content">
         <p>Passeggiata mattutina sul lungolago di Celebration per sgranchirsi le gambe prima di salire verso la zona degli outlet.</p>
-        <p class="distance-text">Distanza: ~6 mi — 12 min dall'hotel</p>
+        <p class="distance-text">Distanza: ~12 mi — 20 min dall'hotel</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Lake+Rianhard+Celebration+FL" target="_blank" title="Mappa">📍</a>
         </div>
@@ -432,7 +511,7 @@
         <span class="stop-time">10:30 - 12:00</span>
       </summary>
       <div class="stop-content">
-        <p>Sessione shopping su International Drive al Nike Clearance Store (5209 International Dr) con passaggio per Under Armour nella zona, poi acquisti ben riposti nel bagagliaio.</p>
+        <p>Sessione shopping su International Drive al Nike Clearance Store (5209 International Dr) con passaggio per Under Armour nella zona.</p>
         <p class="distance-text">Distanza: ~5 mi — 12 min</p>
         <div class="links">
           <a href="https://maps.app.goo.gl/pb94BCsgy6o79NY9A" target="_blank" title="Mappa">📍</a>
@@ -490,7 +569,7 @@
         <span class="stop-time">18:00 - 18:15</span>
       </summary>
       <div class="stop-content">
-        <p>Arrivo al garage coperto prenotato in anticipo (Riferimento: TL-122-14) situato nel cuore di Downtown Orlando. Parcheggio comodo e sicuro a soli 5 minuti a piedi dal palazzetto, ideale per lasciare ogni tipo di borsa ed effetto personale al riparo in auto.</p>
+        <p>Arrivo al garage coperto prenotato in anticipo (Riferimento: TL-122-14) nel cuore di Downtown Orlando, a 5 minuti a piedi dal palazzetto.</p>
         <p class="distance-text">Distanza: ~2 mi — 10 min</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=ThreatLocker+Garage%2C+400+W+South+St%2C+Orlando%2C+FL+32801" target="_blank" title="Mappa">📍</a>
@@ -505,7 +584,7 @@
         <span class="stop-time">18:15 - 21:30</span>
       </summary>
       <div class="stop-content">
-        <p>Serata spettacolare al Kia Center per assistere alla partita NBA Orlando Magic contro Toronto Raptors. Accesso fluido e veloce senza borse al seguito, ingresso anticipato per il riscaldamento e palla a due alle 19:00.</p>
+        <p>Serata NBA al Kia Center: <strong>Orlando Magic vs Toronto Raptors</strong>. Palla a due alle 19:00.</p>
         <p class="distance-text">Distanza: 0.3 mi — 5 min a piedi</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/400+W+Church+St,+Orlando,+FL+32801" target="_blank" title="Mappa">📍</a>
@@ -514,560 +593,927 @@
       </div>
     </details>
 
-<details class="stop-container">
+    <details class="stop-container">
       <summary class="stop-summary">
-        <span class="stop-title"><span>🏨</span> Hotel notte del 26 dic (da definire)</span>
+        <span class="stop-title"><span>🏨</span> Rientro al Baymont (International Dr)</span>
         <span class="stop-time">22:00</span>
       </summary>
       <div class="stop-content">
-        <p>Spostamento verso l'alloggio per la notte del 26–27 dicembre dopo la partita al Kia Center (la prenotazione al Baymont by Wyndham è solo per la notte del 25–26 dic).</p>
-        <p class="distance-text">Distanza: Da definire in base all'hotel scelto</p>
+        <p>Rientro rapido al <strong>Baymont by Wyndham Orlando-International Dr-Universal Blvd</strong> (seconda notte della prenotazione 25–27 dic).</p>
+        <p class="distance-text">Distanza: ~11 mi — 18 min dal Kia Center</p>
         <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Orlando+FL" target="_blank" title="Cerca Hotel">📍</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Baymont+by+Wyndham+Orlando+International+Dr+Universal+Blvd+FL" target="_blank" title="Mappa">📍</a>
         </div>
       </div>
     </details>
   </details>
 
-  <!-- GIORNO 27 DICEMBRE -->
-  <details class="day-container">
-    <summary class="day-summary"><span>🐚</span> Domenica 27 dic - Shelling, Tiki Bar &amp; Venice</summary>
+  <!-- ================= PIANO A: GOLFO DEL MESSICO (27 - 31 DIC) ================= -->
+  <div id="plan-a">
+    <div class="section-badge">Piano A • Golfo del Messico (27 – 31 Dicembre)</div>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏖️</span> 1. Bridge Street / Cortez Beach</span>
-        <span class="stop-time">08:30 - 09:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Prima tappa della nostra giornata dedicata allo shelling partendo dal nord dell'isola di Anna Maria. Una piacevole passeggiata mattutina attorno al molo storico di Bridge Street e sulla spiaggia di Cortez Beach per cercare bivalvi, piccole telline e frammenti portati a riva dalle prime maree della giornata.</p>
-        <p class="distance-text">Distanza: 120 mi — 2h 00 min da Orlando</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Bridge+Street+Pier%2C+Bradenton+Beach%2C+FL+34217" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.visitbradentongulfislands.com" target="_blank" title="Sito Ufficiale">🌐</a>
+    <!-- GIORNO 27 DICEMBRE - PIANO A -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🐚</span> Domenica 27 dic - Shelling, Tiki Bar &amp; Venice</summary>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏖️</span> 1. Bridge Street / Cortez Beach</span>
+          <span class="stop-time">08:30 - 09:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Prima tappa shelling ad Anna Maria Island attorno al molo storico di Bridge Street e Cortez Beach.</p>
+          <p class="distance-text">Distanza: ~120 mi — 2h 00 min da Orlando</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Bridge+Street+Pier%2C+Bradenton+Beach%2C+FL+34217" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.visitbradentongulfislands.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🐚</span> 2. Coquina Beach (South Access)</span>
-        <span class="stop-time">09:30 - 10:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Tratto di costa famoso per il suo fitto boschetto di pini australiani che offrono un'ombra naturale rigenerante. La spiaggia presenta un'ampia battigia ricca di depositi di sabbia bagnata dove è possibile trovare conchiglie a spirale, oliva shells e piccolissimi pettini di mare ben conservati.</p>
-        <p class="distance-text">Distanza: 1.2 mi — 3 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/2650+Gulf+Dr+S,+Bradenton+Beach,+FL+34217" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.mymanatee.org" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🐚</span> 2. Coquina Beach (South Access)</span>
+          <span class="stop-time">09:30 - 10:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Tratto di costa ombreggiato da pini australiani con ampia battigia ricca di conchiglie.</p>
+          <p class="distance-text">Distanza: 1.2 mi — 3 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/2650+Gulf+Dr+S,+Bradenton+Beach,+FL+34217" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.mymanatee.org" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🌊</span> 3. Lower Anna Maria Jetty / Pass</span>
-        <span class="stop-time">10:30 - 11:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Punta sud estrema dell'isola posizionata proprio all'imboccatura del Longboat Pass. Grazie al continuo flusso e riflusso delle correnti marine tra la baia e il Golfo, questa scogliera e la relativa insenatura sono rinomate per essere il punto più generoso in assoluto per la ricerca di conchiglie intere e rare.</p>
-        <p class="distance-text">Distanza: 0.8 mi — 2 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=27.44328%2C-82.68754" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.visitbradentongulfislands.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌊</span> 3. Lower Anna Maria Jetty / Pass</span>
+          <span class="stop-time">10:30 - 11:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Punta sud dell'isola al Longboat Pass, ideale per conchiglie intere portate dalle correnti.</p>
+          <p class="distance-text">Distanza: 0.8 mi — 2 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=27.44328%2C-82.68754" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.visitbradentongulfislands.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🍹</span> O'Leary's Tiki Bar &amp; Grill</span>
-        <span class="stop-time">12:00 - 13:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Sosta pranzo caraibica direttamente sul waterfront del Bayfront Park di Sarasota. Ristorante all'aperto informale con pavimentazione in sabbia, ombrelloni di paglia e un'atmosfera spensierata dove gustare ottimi panini con pesce locale, fish and chips, burger e bevande rinfrescanti ammirando i moli e i panfili del porto.</p>
-        <p class="distance-text">Distanza: 20 mi — 35 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/5+Bayfront+Dr,+Sarasota,+FL+34236" target="_blank" title="Mappa">📍</a>
-          <a href="https://olearystikibar.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🍹</span> O'Leary's Tiki Bar &amp; Grill</span>
+          <span class="stop-time">12:00 - 13:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Pranzo sul waterfront del Bayfront Park di Sarasota in atmosfera caraibica informale.</p>
+          <p class="distance-text">Distanza: 20 mi — 35 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/5+Bayfront+Dr,+Sarasota,+FL+34236" target="_blank" title="Mappa">📍</a>
+            <a href="https://olearystikibar.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🦈</span> 4. Turtle Beach (Siesta Key Sud)</span>
-        <span class="stop-time">14:00 - 16:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Situata nella parte meridionale di Siesta Key, questa spiaggia si distingue per la sua sabbia più scura, grossolana e ricca di frammenti calcarei. È una tappa privilegiata per continuare la raccolta di conchiglie meno comuni e iniziare a utilizzare i setacci sulla battigia alla ricerca dei primi fossili e denti di squalo.</p>
-        <p class="distance-text">Distanza: 10 mi — 20 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/8862+Midnight+Pass+Rd,+Sarasota,+FL+34242" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.scgov.net" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🦈</span> 4. Turtle Beach (Siesta Key Sud)</span>
+          <span class="stop-time">14:00 - 16:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Sabbia scura e grossolana perfetta per iniziare a usare i setacci alla ricerca dei primi denti di squalo.</p>
+          <p class="distance-text">Distanza: 10 mi — 20 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/8862+Midnight+Pass+Rd,+Sarasota,+FL+34242" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.scgov.net" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🌅</span> 5. North Jetty Beach (Casey Key)</span>
-        <span class="stop-time">16:30 - 18:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Spettacolare lingua di terra che delimita l'ingresso della baia di Venice. Una passeggiata panoramica lungo il molo in pietra e sulla spiaggia al tramonto offrirà viste straordinarie sulle acque del Golfo, la possibilità di avvistare delfini al largo e un ultimo sguardo mozzafiato al crepuscolo prima di raggiungere il centro città.</p>
-        <p class="distance-text">Distanza: 11 mi — 20 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/1000+S+Casey+Key+Rd,+Nokomis,+FL+34275" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.scgov.net" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌅</span> 5. North Jetty Beach (Casey Key)</span>
+          <span class="stop-time">16:30 - 18:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Passeggiata panoramica al tramonto lungo il molo in pietra all'ingresso della baia di Venice.</p>
+          <p class="distance-text">Distanza: 11 mi — 20 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/1000+S+Casey+Key+Rd,+Nokomis,+FL+34275" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.scgov.net" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🍝</span> Cena nel Centro di Venice</span>
-        <span class="stop-time">18:30 - 20:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Deliziosa serata passeggiando nel curato centro storico di Venice lungo Miami Avenue. Cena d'eccellenza con opzione principale presso <strong>Made in Italy</strong> (autentica pizza al forno a legna, primi piatti della tradizione italiana e atmosfera calorosa) o in alternativa presso <strong>Abby's on Miami</strong> (accogliente bistrot locale con burger artigianali e specialità americane).</p>
-        <p class="distance-text">Distanza: 3.5 mi — 8 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/117+W+Venice+Ave,+Venice,+FL+34285" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.madeinitaly-venice.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🍝</span> Cena nel Centro di Venice</span>
+          <span class="stop-time">18:30 - 20:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Cena da <strong>Made in Italy</strong> (pizza/cucina italiana) o in alternativa <strong>Abby's on Miami</strong>.</p>
+          <p class="distance-text">Distanza: 3.5 mi — 8 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/117+W+Venice+Ave,+Venice,+FL+34285" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.madeinitaly-venice.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏨</span> Arrivo in Hotel a Venice</span>
-        <span class="stop-time">20:45</span>
-      </summary>
-      <div class="stop-content">
-        <p>Raggiungimento dell'hotel a Venice per effettuare il check-in e sistemare le valigie. Serata dedicata all'organizzazione dei setacci, dei secchielli e dell'attrezzatura da ricerca in vista della grande avventura del giorno successivo dedicata alla caccia ai denti di squalo a Caspersen Beach.</p>
-        <p class="distance-text">Distanza: Vicino al centro di Venice</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Ramada+by+Wyndham+Venice+Hotel+Venezia%2C+425+US+41+Bypass+N%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.visitvenicefl.org" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Ramada by Wyndham Venice Hotel Venezia</span>
+          <span class="stop-time">20:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Check-in per <strong>2 notti (27–29 dic, CHF 168, cancellazione gratuita)</strong>.</p>
+          <p class="distance-text">Distanza: Vicino al centro di Venice</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Ramada+by+Wyndham+Venice+Hotel+Venezia%2C+425+US+41+Bypass+N%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.visitvenicefl.org" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
+      </details>
     </details>
-  </details>
 
-  <!-- GIORNO 28 DICEMBRE -->
-  <details class="day-container">
-    <summary class="day-summary"><span>🦈</span> Lunedì 28 dic - Denti di Squalo &amp; Picnic</summary>
+    <!-- GIORNO 28 DICEMBRE - PIANO A -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🦈</span> Lunedì 28 dic - Denti di Squalo &amp; Picnic</summary>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🥪</span> Publix Deli (Panini Freschi)</span>
-        <span class="stop-time">07:30 - 08:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Sosta mattutina all'apertura del banco gastronomia Publix per preparare la nostra provvista per l'intera giornata in spiaggia. Ordineremo i mitici <em>Pub Subs</em> freschi personalizzati, oltre a frutta a fette, snack salati, acqua e bevande fredde da mettere nella borsa termica per un pranzo al sacco comodo e gustoso direttamente sulla sabbia.</p>
-        <p class="distance-text">Distanza: 3.0 mi — 7 min dall'hotel</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Publix+Venice+Shopping+Center%2C+535+Tamiami+Trail+S%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.publix.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🥪</span> Publix Deli (Panini Freschi)</span>
+          <span class="stop-time">07:30 - 08:00</span>
+        </summary>
+        <div class="stop-content">
+          <p><em>Pub Subs</em> freschi, frutta, acqua e ghiaccio per la giornata in spiaggia.</p>
+          <p class="distance-text">Distanza: 3.0 mi — 7 min dall'hotel</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Publix+Venice+Shopping+Center%2C+535+Tamiami+Trail+S%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.publix.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🦈</span> Caspersen Beach (Shark Tooth Capital)</span>
-        <span class="stop-time">08:15 - 12:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Prima grande sessione di caccia ai fossili a Caspersen Beach, conosciuta a livello mondiale come la capitale dei denti di squalo. La spiaggia, rimasta selvaggia e incontaminata, presenta una sabbia scura ricca di sedimenti del Miocene. Armati di setaccio (sand sifter) e secchielli, esploreremo la battigia dove le onde rilasciano continuamente denti di squalo fossili e piccoli resti preistorici.</p>
-        <p class="distance-text">Distanza: 4.5 mi — 10 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Caspersen+Beach%2C+4100+Harbor+Dr+S%2C+Venice%2C+FL" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.scgov.net" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🦈</span> Caspersen Beach (Shark Tooth Capital)</span>
+          <span class="stop-time">08:15 - 12:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Caccia ai fossili e denti di squalo con setaccio (sand sifter) sulla battigia della capitale mondiale.</p>
+          <p class="distance-text">Distanza: 4.5 mi — 10 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Caspersen+Beach%2C+4100+Harbor+Dr+S%2C+Venice%2C+FL" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.scgov.net" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🧺</span> Picnic sulla Spiaggia di Caspersen</span>
-        <span class="stop-time">12:30 - 13:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Pausa pranzo rilassante sotto le tamerici e i pini dell'area picnic attrezzata o direttamente stesi sui teli da mare di fronte alle onde. Gusteremo i panini e la frutta acquistati al mattino da Publix, facendo il primo controllo e conteggio dei tesori e dei denti di squalo raccolti durante la mattinata.</p>
-        <p class="distance-text">Distanza: Sul posto</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Caspersen+Beach%2C+4100+Harbor+Dr+S%2C+Venice%2C+FL" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.visitvenicefl.org" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🧺</span> Picnic sulla Spiaggia di Caspersen</span>
+          <span class="stop-time">12:30 - 13:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Pausa pranzo all'ombra nell'area picnic con i panini presi da Publix e conteggio dei denti trovati.</p>
+          <p class="distance-text">Distanza: Sul posto</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Caspersen+Beach%2C+4100+Harbor+Dr+S%2C+Venice%2C+FL" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏖️</span> Manasota Key &amp; Blind Pass Park</span>
-        <span class="stop-time">14:00 - 17:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Spostamento di pochi minuti verso sud lungo la scenografica Manasota Key fino a Blind Pass Park. Una spiaggia più tranquilla e immersa nella natura rigogliosa, con dune naturali e passerelle in legno. Proseguimento della ricerca dei denti di squalo lungo il bagnasciuga e tempo a disposizione per fare il bagno nelle acque limpide del Golfo.</p>
-        <p class="distance-text">Distanza: 8.2 mi — 15 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Blind+Pass+Beach+Park%2C+6725+Manasota+Key+Rd%2C+Englewood%2C+FL+34223" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.scgov.net" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏖️</span> Manasota Key &amp; Blind Pass Park</span>
+          <span class="stop-time">14:00 - 17:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Seconda sessione di ricerca denti di squalo e relax in una spiaggia immersa tra dune e natura.</p>
+          <p class="distance-text">Distanza: 8.2 mi — 15 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Blind+Pass+Beach+Park%2C+6725+Manasota+Key+Rd%2C+Englewood%2C+FL+34223" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🌅</span> Tramonto a Manasota Beach</span>
-        <span class="stop-time">17:00 - 18:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Spettacolo del tramonto sul Golfo del Messico direttamente dalla spiaggia di Manasota Key. Un momento di puro relax per concludere la giornata di mare, scattare foto ricordo indimenticabili e ammirare i colori infuocati del cielo che si riflettono sull'acqua calma.</p>
-        <p class="distance-text">Distanza: 2.1 mi — 4 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Manasota+Beach%2C+8570+Manasota+Key+Rd%2C+Englewood%2C+FL+34223" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.pureflorida.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌅</span> Tramonto a Manasota Beach</span>
+          <span class="stop-time">17:00 - 18:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Tramonto sul Golfo del Messico prima di rientrare a Venice per la cena.</p>
+          <p class="distance-text">Distanza: 2.1 mi — 4 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Manasota+Beach%2C+8570+Manasota+Key+Rd%2C+Englewood%2C+FL+34223" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🍽️</span> ABBY'S on Miami (Cena)</span>
-        <span class="stop-time">18:30 - 20:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Cena deliziosa a base di piatti classici americani e pesce fresco nel cuore storico di Venice, situato al 220 Miami Ave W. Un ambiente accogliente e informale perfetto per gustare ottime specialità marinare e comfort food.</p>
-        <p class="distance-text">Distanza: 3.5 mi — 8 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=220+Miami+Ave+W%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
-          <a href="https://abbysonmiami.com/" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🍽️</span> ABBY'S on Miami (Cena)</span>
+          <span class="stop-time">18:30 - 20:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Cena al 220 Miami Ave W nel cuore storico di Venice.</p>
+          <p class="distance-text">Distanza: 3.5 mi — 8 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=220+Miami+Ave+W%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
+            <a href="https://abbysonmiami.com/" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏨</span> Rientro in Hotel a Venice</span>
-        <span class="stop-time">20:15</span>
-      </summary>
-      <div class="stop-content">
-        <p>Rientro in hotel per lavare con acqua dolce i denti di squalo trovati durante il giorno, catalogare i pezzi migliori raccolti a Caspersen e Manasota Key e riposare in totale relax.</p>
-        <p class="distance-text">Distanza: 3.5 mi — 8 min</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Ramada+by+Wyndham+Venice+Hotel+Venezia%2C+425+US+41+Bypass+N%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.visitvenicefl.org" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Rientro al Ramada Venice</span>
+          <span class="stop-time">20:15</span>
+        </summary>
+        <div class="stop-content">
+          <p>Seconda notte al Ramada by Wyndham Venice Hotel Venezia.</p>
+          <p class="distance-text">Distanza: 3.5 mi — 8 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Ramada+by+Wyndham+Venice+Hotel+Venezia%2C+425+US+41+Bypass+N%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
+      </details>
     </details>
-  </details>
 
-  <!-- GIORNO 29 DICEMBRE -->
-  <details class="day-container">
-    <summary class="day-summary"><span>🏝️</span> Martedì 29 dic - Boca Grande, Parchi &amp; Shopping</summary>
+    <!-- GIORNO 29 DICEMBRE - PIANO A -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🏝️</span> Martedì 29 dic - Boca Grande, Parchi &amp; Shopping</summary>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🥪</span> Publix Cape Haze (Pranzo da Asporto)</span>
-        <span class="stop-time">07:25 - 07:45</span>
-      </summary>
-      <div class="stop-content">
-        <p>Partenza alle 07:00 dal Ramada di Venice e sosta tattica al Publix di Cape Haze lungo la Placida Road (aperto dalle 07:00). Acquisto rapido di Pub Subs freschi, frutta, snack e ghiaccio per la borsa termica, così da essere pronti per il picnic in spiaggia.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 22 mi (35 km) — 25 min dal Ramada Hotel Venice</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/bWXkR8ZHpDtxFAXg7" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.publix.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🥪</span> Publix Cape Haze (Pranzo da Asporto)</span>
+          <span class="stop-time">07:25 - 07:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Partenza alle 07:00 dal Ramada di Venice e sosta rapida al Publix di Cape Haze lungo la Placida Road.</p>
+          <p class="distance-text">🚗 22 mi (35 km) — 25 min</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/bWXkR8ZHpDtxFAXg7" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.publix.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🐚</span> Gasparilla Island State Park &amp; Boca Grande</span>
-        <span class="stop-time">08:00 - 12:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Arrivo puntuale alle 08:00 AM all'apertura dei cancelli del parco statale per accaparrarsi i posti migliori al parcheggio del faro. Mattinata interamente dedicata allo shelling sulla spiaggia incontaminata prima che arrivi la calca, con picnic al sacco direttamente sulla sabbia verso mezzogiorno.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 9 mi (14 km) — 15 min dal Publix</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/LFh3bknkKAeBb1vE9" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.floridastateparks.org/parks-and-trails/gasparilla-island-state-park" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🐚</span> Gasparilla Island State Park &amp; Boca Grande</span>
+          <span class="stop-time">08:00 - 12:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Arrivo puntuale alle 08:00 all'apertura del parco. Mattinata di shelling vicino al faro e picnic sulla sabbia.</p>
+          <p class="distance-text">🚗 9 mi (14 km) — 15 min</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/LFh3bknkKAeBb1vE9" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.floridastateparks.org/parks-and-trails/gasparilla-island-state-park" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🌳</span> Lakes Park (Fort Myers)</span>
-        <span class="stop-time">13:45 - 14:45</span>
-      </summary>
-      <div class="stop-content">
-        <p>Partenza da Boca Grande alle 12:30 per raggiungere il Lakes Park a Fort Myers. Un'ora di totale relax all'ombra dei grandi alberi, passeggiate attorno ai laghetti naturali e possibilità di noleggiare pedalò o quadricicli a pedali per sgranchirsi le gambe.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 55 mi (88 km) — 1h 15 min da Boca Grande</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/8zKZXrSXDiqKDLaw5" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.leegov.com/parks/parks/lakespark" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌳</span> Lakes Park (Fort Myers)</span>
+          <span class="stop-time">13:45 - 14:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Relax all'ombra dei grandi alberi, passeggiata attorno ai laghetti naturali.</p>
+          <p class="distance-text">🚗 55 mi (88 km) — 1h 15 min</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/8zKZXrSXDiqKDLaw5" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.leegov.com/parks/parks/lakespark" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🛍️</span> Miromar Outlets (Estero)</span>
-        <span class="stop-time">15:05 - 17:15</span>
-      </summary>
-      <div class="stop-content">
-        <p>Spostamento a Estero per un paio d'ore di shopping al Miromar Outlets, uno dei complessi commerciali all'aperto più premiati della Florida. Sconti esclusivi e un'ampia selezione di brand sportivi e di moda (Nike, Adidas, Polo Ralph Lauren, Tommy Hilfiger e molti altri).</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 12 mi (19 km) — 20 min dal Lakes Park</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/Vde2BkeyLrnjd7JG7" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.miromaroutlets.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🛍️</span> Miromar Outlets (Estero)</span>
+          <span class="stop-time">15:05 - 17:15</span>
+        </summary>
+        <div class="stop-content">
+          <p>Shopping pomeridiano (oppure sosta relax in zona se già fatti all'andata il 24 dic).</p>
+          <p class="distance-text">🚗 12 mi (19 km) — 20 min</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/Vde2BkeyLrnjd7JG7" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.miromaroutlets.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🌅</span> Centennial Park (Tramonto)</span>
-        <span class="stop-time">17:45 - 18:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Rientro verso il centro di Fort Myers per una rigenerante passeggiata al Centennial Park sulle sponde del fiume Caloosahatchee, godendosi la brezza serale e lo spettacolo del tramonto che illumina il waterfront cittadino.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 18 mi (29 km) — 30 min dai Miromar Outlets</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/bLTTVsCykvH8f2rh8" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.cityftmyers.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌅</span> Centennial Park (Tramonto)</span>
+          <span class="stop-time">17:45 - 18:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Passeggiata al tramonto sul fiume Caloosahatchee nel centro di Fort Myers.</p>
+          <p class="distance-text">🚗 18 mi (29 km) — 30 min</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/bLTTVsCykvH8f2rh8" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🍔</span> Ford's Garage (Cena)</span>
-        <span class="stop-time">18:30 - 20:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Spostamento a piedi nel cuore del centro storico per cena da Ford's Garage. Ristorante tematico ambientato in un'officina meccanica vintage degli anni '20, con hamburger gourmet, birre artigianali e un'atmosfera unica.</p>
-        <p class="distance-text">🚶 Distanza dalla tappa precedente: 0.3 mi (0.5 km) — 5 min a piedi dal parco</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/KMeuhpFaoZVRZvyH6" target="_blank" title="Mappa">📍</a>
-          <a href="https://fordsgarageusa.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🍔</span> Ford's Garage (Cena)</span>
+          <span class="stop-time">18:30 - 20:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Cena a piedi nel centro storico da Ford's Garage.</p>
+          <p class="distance-text">🚶 0.3 mi (0.5 km) — 5 min a piedi</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/KMeuhpFaoZVRZvyH6" target="_blank" title="Mappa">📍</a>
+            <a href="https://fordsgarageusa.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏨</span> Quality Inn Fort Myers</span>
-        <span class="stop-time">20:15</span>
-      </summary>
-      <div class="stop-content">
-        <p>Breve spostamento finale per raggiungere la sistemazione per la notte al Quality Inn di Fort Myers. Check-in, scarico delle valigie e meritato riposo prima della giornata a Sanibel e Captiva.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 5 mi (8 km) — 10 min dal Downtown</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Quality+Inn+Fort+Myers+Cape+Coral%2C+4760+S+Cleveland+Ave%2C+Fort+Myers%2C+FL+33907" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.choicehotels.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Quality Inn Fort Myers Cape Coral</span>
+          <span class="stop-time">20:15</span>
+        </summary>
+        <div class="stop-content">
+          <p>Check-in per <strong>2 notti (29–31 dic, CHF 109, cancellazione gratuita)</strong>.</p>
+          <p class="distance-text">🚗 5 mi (8 km) — 10 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Quality+Inn+Fort+Myers+Cape+Coral%2C+4760+S+Cleveland+Ave%2C+Fort+Myers%2C+FL+33907" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
+      </details>
     </details>
-  </details>
 
-  <!-- GIORNO 30 DICEMBRE -->
-  <details class="day-container">
-    <summary class="day-summary"><span>🐚</span> Mercoledì 30 dic - Sanibel &amp; Captiva Sunset</summary>
+    <!-- GIORNO 30 DICEMBRE - PIANO A -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🐚</span> Mercoledì 30 dic - Sanibel &amp; Captiva Sunset</summary>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>☕</span> Partenza &amp; Jerry's Foods (Sanibel)</span>
-        <span class="stop-time">06:45 - 08:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Sveglia presto dal Quality Inn di Fort Myers e passaggio anticipato del casello della Sanibel Causeway per battere il traffico. Sosta obbligata da Jerry's Foods per comporre il picnic e il pranzo al sacco con panini freschi, frutta e snack.</p>
-        <p class="distance-text">Periwinkle Way, Sanibel</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/vEqmEEyndTGoTLMEA" target="_blank" title="Mappa">📍</a>
-          <a href="https://jerrysfoods.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>☕</span> Partenza &amp; Jerry's Foods (Sanibel)</span>
+          <span class="stop-time">06:45 - 08:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Partenza presto dal Quality Inn e passaggio sulla Sanibel Causeway. Sosta da Jerry's Foods per il pranzo al sacco.</p>
+          <p class="distance-text">Periwinkle Way, Sanibel</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/vEqmEEyndTGoTLMEA" target="_blank" title="Mappa">📍</a>
+            <a href="https://jerrysfoods.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🐚</span> Blind Pass Beach (Shelling &amp; Picnic)</span>
-        <span class="stop-time">08:15 - 12:45</span>
-      </summary>
-      <div class="stop-content">
-        <p>Arrivo a Blind Pass (punto d'incontro tra Sanibel e Captiva), zona ideale per il beachcombing mattutino e la ricerca di conchiglie con i setacci. Verso ora di pranzo, sosta sulla spiaggia per gustare il cibo acquistato da Jerry's.</p>
-        <p class="distance-text">Zona Blind Pass</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/6497+Sanibel+Captiva+Rd,+Sanibel,+FL+33957" target="_blank" title="Mappa">📍</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🐚</span> Blind Pass Beach (Shelling &amp; Picnic)</span>
+          <span class="stop-time">08:15 - 12:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Beachcombing mattutino tra Sanibel e Captiva e picnic sulla spiaggia.</p>
+          <p class="distance-text">Zona Blind Pass</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/6497+Sanibel+Captiva+Rd,+Sanibel,+FL+33957" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏝️</span> Captiva Beach &amp; Esplorazione</span>
-        <span class="stop-time">13:00 - 16:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Risalita lenta verso l'estremità nord di Captiva Island. Passeggiata tra la natura tropicale, le botteghe locali e la splendida Captiva Beach in un'atmosfera rilassata e tipicamente isolana.</p>
-        <p class="distance-text">Captiva Island</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/14790+Captiva+Dr,+Captiva,+FL+33924" target="_blank" title="Mappa">📍</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏝️</span> Captiva Beach &amp; Esplorazione</span>
+          <span class="stop-time">13:00 - 16:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Pomeriggio rilassante sulla punta nord di Captiva Island.</p>
+          <p class="distance-text">Captiva Island</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/14790+Captiva+Dr,+Captiva,+FL+33924" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🌅</span> The Mucky Duck (Tramonto &amp; Cena)</span>
-        <span class="stop-time">16:45 - 19:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Gran finale della giornata al leggendario The Mucky Duck a Captiva. Aperitivo e cena a base di pesce con i piedi quasi sulla sabbia ammirando il tramonto mozzafiato che si tuffa nel Golfo del Messico.</p>
-        <p class="distance-text">Captiva Island</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/11546+Andy+Rosse+Ln,+Captiva,+FL+33924" target="_blank" title="Mappa">📍</a>
-          <a href="https://muckyduck.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌅</span> The Mucky Duck (Tramonto &amp; Cena)</span>
+          <span class="stop-time">16:45 - 19:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Aperitivo e cena al tramonto sul Golfo del Messico a Captiva.</p>
+          <p class="distance-text">Captiva Island</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/11546+Andy+Rosse+Ln,+Captiva,+FL+33924" target="_blank" title="Mappa">📍</a>
+            <a href="https://muckyduck.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏨</span> Quality Inn Fort Myers</span>
-        <span class="stop-time">20:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Rientro tranquillo fuori dall'isola in direzione di Fort Myers per il pernottamento finale al Quality Inn, lo stesso albergo della sera precedente.</p>
-        <p class="distance-text">Fort Myers</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Quality+Inn+Fort+Myers+Cape+Coral%2C+4760+S+Cleveland+Ave%2C+Fort+Myers%2C+FL+33907" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.choicehotels.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Quality Inn Fort Myers Cape Coral</span>
+          <span class="stop-time">20:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Rientro per la seconda notte al Quality Inn.</p>
+          <p class="distance-text">Fort Myers</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Quality+Inn+Fort+Myers+Cape+Coral%2C+4760+S+Cleveland+Ave%2C+Fort+Myers%2C+FL+33907" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
+      </details>
     </details>
-  </details>
 
-  <!-- GIORNO 31 DICEMBRE -->
-  <details class="day-container">
-    <summary class="day-summary"><span>🐊</span> Giovedì 31 dic - Alligator, Atlantico &amp; Miami Beach</summary>
+    <!-- GIORNO 31 DICEMBRE - PIANO A -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🐊</span> Giovedì 31 dic - Alligator, Atlantico &amp; Miami Beach</summary>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🚗</span> Partenza da Fort Myers</span>
-        <span class="stop-time">06:30 - 07:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Sveglia presto, check-out dal Quality Inn e partenza in auto in direzione sud. Mettersi in viaggio a quest'ora vi permetterà di viaggiare freschi e di battere sul tempo il grosso del traffico diretto verso la costa est per i festeggiamenti di Capodanno.</p>
-        <p class="distance-text">🚗 Partenza dall'hotel</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Quality+Inn+Fort+Myers+Cape+Coral%2C+4760+S+Cleveland+Ave%2C+Fort+Myers%2C+FL+33907" target="_blank" title="Mappa">📍</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🚗</span> Partenza da Fort Myers</span>
+          <span class="stop-time">06:30 - 07:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Check-out dal Quality Inn e partenza presto verso sud per battere il traffico di Capodanno.</p>
+          <p class="distance-text">🚗 Partenza dall'hotel</p>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏛️</span> Collier Museum (Naples)</span>
-        <span class="stop-time">08:00 - 09:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Breve sosta a Naples presso il Collier Museum at Government Center (verificando l'apertura festiva). Una passeggiata tra i giardini all'aperto per scoprire la storia dei pionieri della Florida prima di addentrarsi nelle Everglades.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 40 mi (64 km) — 45 min</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/g26wLJ7owBkiMnsG9" target="_blank" title="Mappa">📍</a>
-          <a href="https://colliermuseums.com/locations/collier-museum-at-government-center" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏛️</span> Collier Museum (Naples)</span>
+          <span class="stop-time">08:00 - 09:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Breve sosta a Naples (verificando l'apertura festiva).</p>
+          <p class="distance-text">🚗 40 mi (64 km) — 45 min</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/g26wLJ7owBkiMnsG9" target="_blank" title="Mappa">📍</a>
+            <a href="https://colliermuseums.com/locations/collier-museum-at-government-center" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🛣️</span> I-75 &amp; Sosta MM35 (Everglades)</span>
-        <span class="stop-time">09:45 - 10:15</span>
-      </summary>
-      <div class="stop-content">
-        <p>Alle 09:00 si imbocca ufficialmente la I-75 (Alligator Alley) tagliando in due le Everglades. Sosta tattica all'area di servizio del Mile Marker 35 per sgranchirsi le gambe e dare un'occhiata ai canali recintati dove spesso stazionano gli alligatori.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 70 mi (112 km) — 1h</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Everglades+Elevated+Boardwalk%2C+Mile+Marker+35%2C+I-75+Alligator+Alley%2C+FL" target="_blank" title="Mappa">📍</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🛣️</span> I-75 &amp; Sosta MM35 (Everglades)</span>
+          <span class="stop-time">09:45 - 10:15</span>
+        </summary>
+        <div class="stop-content">
+          <p>Sosta tattica all'area di servizio del Mile Marker 35 sulla I-75 (Alligator Alley) per avvistare alligatori nei canali recintati.</p>
+          <p class="distance-text">🚗 70 mi (112 km) — 1h</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Everglades+Elevated+Boardwalk%2C+Mile+Marker+35%2C+I-75+Alligator+Alley%2C+FL" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🌊</span> Pranzo al Quarterdeck at Dania Beach Pier</span>
-        <span class="stop-time">11:15 - 12:45</span>
-      </summary>
-      <div class="stop-content">
-        <p>Arrivo sulla costa atlantica e sosta per il pranzo al Quarterdeck, con i tavoli di legno posizionati letteralmente sull'oceano alla base del molo. Un'ottima atmosfera informale e rilassata per festeggiare l'arrivo sulla costa Est.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 25 mi (40 km) — 30 min dal MM35</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/27jetbENtax85iYU9" target="_blank" title="Mappa">📍</a>
-          <a href="https://quarterdeckrestaurant.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌊</span> Pranzo al Quarterdeck at Dania Beach Pier</span>
+          <span class="stop-time">11:15 - 12:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Arrivo sulla costa atlantica e pranzo direttamente sul mare alla base del molo.</p>
+          <p class="distance-text">🚗 25 mi (40 km) — 30 min dal MM35</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/27jetbENtax85iYU9" target="_blank" title="Mappa">📍</a>
+            <a href="https://quarterdeckrestaurant.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🅿️</span> Arrivo a Miami Beach &amp; Parcheggio</span>
-        <span class="stop-time">13:30 - 13:45</span>
-      </summary>
-      <div class="stop-content">
-        <p>Discesa lungo la costa per raggiungere Miami Beach. Puntate direttamente al parcheggio situato al 340 23rd St per lasciare l'auto al sicuro e scaricare i bagagli senza stress.</p>
-        <p class="distance-text">🚗 Distanza dalla tappa precedente: 22 mi (35 km) — 35 min da Dania Beach</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/340+23rd+St,+Miami+Beach,+FL+33139" target="_blank" title="Mappa">📍</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🅿️</span> Arrivo a Miami Beach &amp; Parcheggio</span>
+          <span class="stop-time">13:30 - 13:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Parcheggio situato al 340 23rd St.</p>
+          <p class="distance-text">🚗 22 mi (35 km) — 35 min da Dania Beach</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/340+23rd+St,+Miami+Beach,+FL+33139" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🏨</span> Check-in Airbnb in Collins Ave</span>
-        <span class="stop-time">14:00</span>
-      </summary>
-      <div class="stop-content">
-        <p>Breve tragitto a piedi dal parcheggio per raggiungere il vostro appartamento al 2615 Collins Ave, sistemare i bagagli e ambientarvi comodamente nella zona di Mid-Beach.</p>
-        <p class="distance-text">🚶 Distanza dalla tappa precedente: 0.2 mi (0.3 km) — 4 min a piedi</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Check-in Airbnb in Collins Ave</span>
+          <span class="stop-time">14:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Appartamento al 2615 Collins Ave, Mid-Beach.</p>
+          <p class="distance-text">🚶 0.2 mi — 4 min a piedi</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🛒</span> Spesa di Capodanno al The Fresh Market</span>
-        <span class="stop-time">15:30 - 16:30</span>
-      </summary>
-      <div class="stop-content">
-        <p>Per la spesa di fine anno usate il comodissimo Middle Beach Loop (il bus/trolley gratuito della città che collega Mid-Beach) per raggiungere il The Fresh Market (1800 West Ave) senza dover riprendere l'auto. Scorta di piatti pronti d'alta qualità, rosticceria e bevande per il brindisi.</p>
-        <p class="distance-text">🚌 Spostamento con trasporto locale gratuito</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/LFdNAoCSrDTEkSp2A" target="_blank" title="Mappa">📍</a>
-          <a href="https://www.thefreshmarket.com" target="_blank" title="Sito Ufficiale">🌐</a>
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🛒</span> Spesa di Capodanno al The Fresh Market</span>
+          <span class="stop-time">15:30 - 16:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Trolley gratuito Middle Beach Loop fino a The Fresh Market (1800 West Ave).</p>
+          <p class="distance-text">🚌 Trasporto locale gratuito</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/LFdNAoCSrDTEkSp2A" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.thefreshmarket.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
         </div>
-      </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🎆</span> Relax in Appartamento per Capodanno</span>
+          <span class="stop-time">17:00 in poi</span>
+        </summary>
+        <div class="stop-content">
+          <p>Cena rilassata in appartamento aspettando la mezzanotte.</p>
+          <p class="distance-text">🏡 In appartamento</p>
+        </div>
+      </details>
+    </details>
+  </div>
+
+  <!-- ================= PIANO B: COSTA EST / ANTI-RED TIDE (27 - 31 DIC) ================= -->
+  <div id="plan-b" class="hidden">
+    <div class="section-badge">Piano B • Costa Est Anti-Red Tide (27 – 31 Dicembre)</div>
+    <div class="plan-b-banner">
+      <strong>Piano B attivo:</strong> 1 sola notte a Venice per concentrare i denti di squalo tra domenica 27 pomeriggio e lunedì 28 tutto il giorno, poi traversata serale verso <strong>Fort Pierce</strong> e discesa tra <strong>Bethesda-by-the-Sea</strong>, <strong>Palm Beach</strong>, crociera serale a <strong>Fort Lauderdale</strong> e riaggancio al <strong>Quarterdeck di Dania Beach Pier</strong> il 31 dicembre.
+    </div>
+
+    <!-- GIORNO 27 DICEMBRE - PIANO B -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🦈</span> Domenica 27 dic - Discesa a Venice &amp; Denti di Squalo</summary>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🚗</span> Partenza da Orlando → Venice</span>
+          <span class="stop-time">08:00 - 10:15</span>
+        </summary>
+        <div class="stop-content">
+          <p>Partenza dal Baymont di Orlando direttamente verso Venice (saltando Anna Maria Island per avere più tempo sulla sabbia).</p>
+          <p class="distance-text">Distanza: ~125 mi — ~2h 10 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Caspersen+Beach+Venice+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🦈</span> Sessione Pomeridiana Denti di Squalo (Caspersen Beach)</span>
+          <span class="stop-time">11:00 - 17:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Prima giornata di caccia ai fossili con setaccio (sand sifter) e secchielli tra Caspersen Beach e Brohard Paw Park. Pranzo al sacco o sosta veloce a Venice.</p>
+          <p class="distance-text">Distanza: Sul posto</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Caspersen+Beach%2C+4100+Harbor+Dr+S%2C+Venice%2C+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🍝</span> Cena nel Centro di Venice</span>
+          <span class="stop-time">18:30 - 20:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Cena in centro storico da <strong>Made in Italy</strong> o <strong>Abby's on Miami</strong>.</p>
+          <p class="distance-text">Distanza: ~3.5 mi — 8 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/117+W+Venice+Ave,+Venice,+FL+34285" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Island Sun Inn &amp; Suites - Historic Venice</span>
+          <span class="stop-time">20:15 (Check-in)</span>
+        </summary>
+        <div class="stop-content">
+          <p><strong>1 sola notte a Venice (27–28 dic, CHF 91, cancellazione gratuita)</strong>. Vicinissimo al centro storico e comodo per ripartire subito la mattina del 28.</p>
+          <p class="distance-text">Distanza: Centro storico di Venice</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Island+Sun+Inn+%26+Suites+Historic+Venice+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
     </details>
 
-    <details class="stop-container">
-      <summary class="stop-summary">
-        <span class="stop-title"><span>🎆</span> Relax in Appartamento per Capodanno</span>
-        <span class="stop-time">17:00 in poi</span>
-      </summary>
-      <div class="stop-content">
-        <p>Rientro alla base con la spesa fatta, cena in assoluto relax sul divano e preparazione per aspettare la mezzanotte a South Beach in totale tranquillità, lontani dal caos dei locali affollati.</p>
-        <p class="distance-text">🏡 In appartamento</p>
-      </div>
+    <!-- GIORNO 28 DICEMBRE - PIANO B -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🚙</span> Lunedì 28 dic - Denti Tutto il Giorno &amp; Traversata Serale</summary>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🥪</span> Publix Deli (Panini &amp; Check-out)</span>
+          <span class="stop-time">07:30 - 08:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Check-out dall'Island Sun Inn, bagagli in auto e tappa da Publix per i panini freschi (<em>Pub Subs</em>), acqua e snack.</p>
+          <p class="distance-text">Distanza: ~3 mi — 7 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Publix+Venice+Shopping+Center%2C+535+Tamiami+Trail+S%2C+Venice%2C+FL+34285" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🦈</span> Denti di Squalo Tutto il Giorno (Caspersen &amp; Manasota Key)</span>
+          <span class="stop-time">08:15 - 16:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Giornata piena dedicata ai denti di squalo: mattina a Caspersen Beach, picnic sulla sabbia e pomeriggio tra Blind Pass Park e Manasota Beach prima di lasciare la costa Ovest.</p>
+          <p class="distance-text">Distanza: Area Venice / Manasota Key</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Blind+Pass+Beach+Park%2C+6725+Manasota+Key+Rd%2C+Englewood%2C+FL+34223" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🚗</span> Guida Serale Coast-to-Coast (Venice → Fort Pierce)</span>
+          <span class="stop-time">17:00 - 20:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Traversata serale verso l'oceano Atlantico passando dall'interno (SR-70 / Okeechobee o I-75). Vi lasciate alle spalle definitivamente ogni rischio di red tide.</p>
+          <p class="distance-text">Distanza: ~145 mi — ~2h 45 min – 3h 00 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/dir/Venice,+FL/Fort+Pierce,+FL/" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> La Quinta by Wyndham Ft. Pierce</span>
+          <span class="stop-time">20:15 (Check-in)</span>
+        </summary>
+        <div class="stop-content">
+          <p>Check-in per la notte del <strong>28–29 dic (CHF 88, cancellazione gratuita)</strong> a Fort Pierce, pronti a scendere sulla Treasure Coast e Palm Beach la mattina seguente.</p>
+          <p class="distance-text">Distanza: Arrivo in hotel</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Quinta+by+Wyndham+Ft.+Pierce+FL" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.wyndhamhotels.com/laquinta" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
+        </div>
+      </details>
     </details>
-  </details>
+
+    <!-- GIORNO 29 DICEMBRE - PIANO B -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🐢</span> Martedì 29 dic - Jupiter, Tartarughe &amp; Palm Beach</summary>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌊</span> Blowing Rocks Preserve (Jupiter Island)</span>
+          <span class="stop-time">09:00 - 10:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Partenza da Fort Pierce (~50 min a sud) verso la scogliera calcarea più grande dell'Atlantico: con mare mosso l'acqua spruzza attraverso la roccia creando veri geyser naturali.</p>
+          <p class="distance-text">Distanza: ~40 mi — 50 min da Fort Pierce</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Blowing+Rocks+Preserve+Jupiter+Island+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏖️</span> Coral Cove Park &amp; Pranzo sul Jupiter Inlet</span>
+          <span class="stop-time">11:00 - 13:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Spiaggia sicura con formazioni rocciose e parco giochi, poi pranzo tropicale sul canale (es. Guanabanas o U-Tiki Beach) con vista sul faro di Jupiter.</p>
+          <p class="distance-text">Distanza: ~2 mi — 5 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Coral+Cove+Park+Tequesta+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🐢</span> Loggerhead Marinelife Center (Juno Beach)</span>
+          <span class="stop-time">14:00 - 16:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Ospedale per tartarughe marine con vasche esterne, acquari e mostre interattive (ingresso gratuito, ideale per Alex ed Erik).</p>
+          <p class="distance-text">Distanza: ~6 mi — 15 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Loggerhead+Marinelife+Center+Juno+Beach+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌅</span> Juno Beach Pier (Tramonto sull'Atlantico)</span>
+          <span class="stop-time">16:15 - 17:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Passeggiata sul molo oceanico di Juno Beach per chiudere la giornata sull'Atlantico.</p>
+          <p class="distance-text">Distanza: ~1 mi — 3 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Juno+Beach+Pier+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Best Western Palm Beach Lakes (con colazione)</span>
+          <span class="stop-time">18:15 (Check-in)</span>
+        </summary>
+        <div class="stop-content">
+          <p>Check-in per <strong>2 notti (29–31 dic, CHF 343 con colazione inclusa, cancellazione gratuita)</strong> a West Palm Beach.</p>
+          <p class="distance-text">Distanza: ~13 mi — 20 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Best+Western+Palm+Beach+Lakes+West+Palm+Beach+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+    </details>
+
+    <!-- GIORNO 30 DICEMBRE - PIANO B -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🛥️</span> Mercoledì 30 dic - Bethesda-by-the-Sea, Palm Beach &amp; Crociera Fort Lauderdale</summary>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>⛪</span> Church of Bethesda-by-the-Sea (Palm Beach)</span>
+          <span class="stop-time">09:30 - 10:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Visita alla spettacolare chiesa episcopale in stile gotico con il celebre <strong>Cluett Memorial Garden</strong> (chiostro tropicale, fontane e palme a due passi dall'oceano).</p>
+          <p class="distance-text">Distanza: ~4 mi — 12 min dall'hotel</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Episcopal+Church+of+Bethesda-by-the-Sea+141+S+County+Rd+Palm+Beach+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌴</span> Worth Avenue &amp; Palm Beach Lungomare</span>
+          <span class="stop-time">10:45 - 13:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Passeggiata tra i cortili stile mediterraneo (<em>vias</em>) di Worth Avenue, Clock Tower sull'oceano e pranzo leggero in zona Palm Beach / West Palm Beach.</p>
+          <p class="distance-text">Distanza: ~0.5 mi — 10 min a piedi</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Worth+Avenue+Palm+Beach+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏖️</span> Delray Beach / Atlantic Avenue (Pausa Mare)</span>
+          <span class="stop-time">13:45 - 16:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Sosta intermedia scendendo verso sud lungo la costa per un paio d'ore di spiaggia pulita sull'Atlantico o un gelato lungo Atlantic Avenue.</p>
+          <p class="distance-text">Distanza: ~18 mi — 30 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Atlantic+Ave+Delray+Beach+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🛥️</span> Crociera Serale a Fort Lauderdale (Las Olas / Millionaire's Row)</span>
+          <span class="stop-time">17:30 - 19:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Giro in battello serale lungo i canali illuminati di Fort Lauderdale (es. <em>Jungle Queen</em> o <em>Carrie B Cruises</em> / <em>Water Taxi</em>) tra ville illuminate, yacht e luci natalizie sul fiume New River.</p>
+          <p class="distance-text">Distanza: ~25 mi — 40 min da Delray Beach</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Las+Olas+Blvd+Fort+Lauderdale+Riverwalk+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Rientro al Best Western Palm Beach Lakes</span>
+          <span class="stop-time">20:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Rientro in autostrada I-95 Nord per la seconda notte a West Palm Beach (colazione inclusa la mattina del 31 dic).</p>
+          <p class="distance-text">Distanza: ~45 mi — 45–50 min via I-95 N</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Best+Western+Palm+Beach+Lakes+West+Palm+Beach+FL" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+    </details>
+
+    <!-- GIORNO 31 DICEMBRE - PIANO B -->
+    <details class="day-container">
+      <summary class="day-summary"><span>🎉</span> Giovedì 31 dic - Discesa Costa Est, Dania Beach &amp; Miami Beach</summary>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🚗</span> Check-out West Palm Beach &amp; Discesa lungo l'Atlantico</span>
+          <span class="stop-time">09:00 - 10:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Colazione inclusa in hotel, check-out e discesa tranquilla verso sud sulla I-95 fino a Dania Beach (senza dover attraversare le Everglades).</p>
+          <p class="distance-text">Distanza: ~50 mi — 55 min</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/dir/West+Palm+Beach,+FL/Dania+Beach+Pier,+FL/" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🌊</span> Riaggancio: Pranzo al Quarterdeck at Dania Beach Pier</span>
+          <span class="stop-time">11:15 - 12:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Riaggancio esatto con il programma originale: pranzo al Quarterdeck con i tavoli sul mare alla base del molo di Dania Beach.</p>
+          <p class="distance-text">Distanza: Sul mare a Dania Beach</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/27jetbENtax85iYU9" target="_blank" title="Mappa">📍</a>
+            <a href="https://quarterdeckrestaurant.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🅿️</span> Arrivo a Miami Beach &amp; Parcheggio</span>
+          <span class="stop-time">13:30 - 13:45</span>
+        </summary>
+        <div class="stop-content">
+          <p>Parcheggio al 340 23rd St.</p>
+          <p class="distance-text">🚗 22 mi (35 km) — 35 min da Dania Beach</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/340+23rd+St,+Miami+Beach,+FL+33139" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🏨</span> Check-in Airbnb in Collins Ave</span>
+          <span class="stop-time">14:00</span>
+        </summary>
+        <div class="stop-content">
+          <p>Appartamento al 2615 Collins Ave, Mid-Beach.</p>
+          <p class="distance-text">🚶 0.2 mi — 4 min a piedi</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🛒</span> Spesa di Capodanno al The Fresh Market</span>
+          <span class="stop-time">15:30 - 16:30</span>
+        </summary>
+        <div class="stop-content">
+          <p>Trolley gratuito Middle Beach Loop fino a The Fresh Market (1800 West Ave).</p>
+          <p class="distance-text">🚌 Trasporto locale gratuito</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/LFdNAoCSrDTEkSp2A" target="_blank" title="Mappa">📍</a>
+            <a href="https://www.thefreshmarket.com" target="_blank" title="Sito Ufficiale">🌐</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="stop-container">
+        <summary class="stop-summary">
+          <span class="stop-title"><span>🎆</span> Relax in Appartamento per Capodanno</span>
+          <span class="stop-time">17:00 in poi</span>
+        </summary>
+        <div class="stop-content">
+          <p>Cena rilassata in appartamento aspettando la mezzanotte.</p>
+          <p class="distance-text">🏡 In appartamento</p>
+        </div>
+      </details>
+    </details>
+  </div>
+
+  <!-- ================= BASE COMUNE: 1 - 4 GENNAIO ================= -->
+  <div class="section-badge">Base Comune • 1 – 4 Gennaio (Miami Beach)</div>
 
   <!-- GIORNO 1 GENNAIO -->
   <details class="day-container">
@@ -1079,7 +1525,7 @@
         <span class="stop-time">08:00 - 08:45</span>
       </summary>
       <div class="stop-content">
-        <p>Sveglia di buon mattino e uscita immediata dall'appartamento in Collins Ave per godersi i primissimi raggi di sole che emergono dall'Oceano Atlantico sulla spiaggia di Miami Beach.</p>
+        <p>Uscita dall'appartamento in Collins Ave per godersi l'alba sull'Oceano Atlantico.</p>
         <p class="distance-text">🚶 A due passi dall'Airbnb</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
@@ -1093,7 +1539,7 @@
         <span class="stop-time">08:45 - 10:00</span>
       </summary>
       <div class="stop-content">
-        <p>Rientro al 2615 Collins Ave per una colazione comoda e casalinga, godendosi il risveglio della prima mattina dell'anno in totale tranquillità.</p>
+        <p>Colazione comoda e casalinga al 2615 Collins Ave.</p>
         <p class="distance-text">🏡 In appartamento</p>
       </div>
     </details>
@@ -1104,7 +1550,7 @@
         <span class="stop-time">10:00 - 11:00</span>
       </summary>
       <div class="stop-content">
-        <p>Breve passeggiata mattutina a piedi nei dintorni di Mid-Beach per sgranchirsi le gambe, respirare l'aria della costa e godersi l'atmosfera della zona prima delle attività della giornata.</p>
+        <p>Passeggiata mattutina nei dintorni di Mid-Beach.</p>
         <p class="distance-text">🚶 A piedi</p>
       </div>
     </details>
@@ -1115,7 +1561,7 @@
         <span class="stop-time">11:00 - 11:45</span>
       </summary>
       <div class="stop-content">
-        <p>Rientro definitivo alla base, doccia rigenerante e cambio d'abito elegante in vista dell'appuntamento culinario ed estetico clou della giornata.</p>
+        <p>Doccia e cambio elegante in appartamento.</p>
         <p class="distance-text">🏡 In appartamento</p>
       </div>
     </details>
@@ -1126,8 +1572,8 @@
         <span class="stop-time">12:00 - 14:30</span>
       </summary>
       <div class="stop-content">
-        <p>Il favoloso pranzo di Capodanno a bordo della celebre piscina a mosaico e oro della ex villa di Versace su Ocean Drive. Un'esperienza magnifica, sfarzosa e di altissimo livello per iniziare l'anno nuovo.</p>
-        <p class="distance-text">🚶 Tragitto a piedi lungo Ocean Drive (o breve spostamento)</p>
+        <p>Pranzo di Capodanno a bordo della celebre piscina a mosaico e oro della ex villa di Versace su Ocean Drive.</p>
+        <p class="distance-text">🚶 Tragitto lungo Ocean Drive / breve spostamento</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/Gianni's+Restaurant,+1116+Ocean+Dr,+Miami+Beach,+FL+33139" target="_blank" title="Mappa">📍</a>
           <a href="https://vmmiamibeach.com" target="_blank" title="Sito Ufficiale">🌐</a>
@@ -1141,7 +1587,7 @@
         <span class="stop-time">14:45 - 16:45</span>
       </summary>
       <div class="stop-content">
-        <p>Rientro in appartamento al 2615 Collins Ave per un meritato riposino di due ore. Fondamentale per ricaricare le batterie, smaltire il pranzo importante e ripartire freschi per la seconda parte della giornata.</p>
+        <p>Riposino pomeridiano in appartamento al 2615 Collins Ave.</p>
         <p class="distance-text">🏡 In appartamento</p>
       </div>
     </details>
@@ -1152,8 +1598,8 @@
         <span class="stop-time">17:00 - 18:30</span>
       </summary>
       <div class="stop-content">
-        <p>Spostamento verso il lato ovest (al Maurice Gibb Memorial Park / Sunset Harbour lungo la Biscayne Bay) per completare la missione della giornata: ammirare il tramonto che infuoca lo skyline di Downtown e si specchia sull'acqua, chiudendo il cerchio dopo l'alba oceanica del mattino.</p>
-        <p class="distance-text">🚗 Breve spostamento in auto/Uber verso la baia</p>
+        <p>Tramonto su Downtown dal Maurice Gibb Memorial Park / Sunset Harbour lungo la Biscayne Bay.</p>
+        <p class="distance-text">🚗 Breve spostamento in auto/Uber</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/Maurice+Gibb+Memorial+Park,+1790+Purdy+Ave,+Miami+Beach,+FL+33139" target="_blank" title="Mappa">📍</a>
         </div>
@@ -1166,11 +1612,8 @@
         <span class="stop-time">18:45 in poi</span>
       </summary>
       <div class="stop-content">
-        <p>Rientro serale definitivo nel vostro appartamento di Collins Ave per la conclusione in pieno relax della prima giornata dell'anno.</p>
+        <p>Rientro serale al 2615 Collins Ave.</p>
         <p class="distance-text">🏡 In appartamento</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
-        </div>
       </div>
     </details>
   </details>
@@ -1185,11 +1628,8 @@
         <span class="stop-time">08:30 - 10:15</span>
       </summary>
       <div class="stop-content">
-        <p>Risveglio tranquillo e colazione comoda direttamente nel vostro appartamento in Collins Ave, senza fretta e gestendo la mattinata con i ragazzi.</p>
+        <p>Risveglio tranquillo e colazione al 2615 Collins Ave.</p>
         <p class="distance-text">🏡 In appartamento</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
-        </div>
       </div>
     </details>
 
@@ -1199,7 +1639,7 @@
         <span class="stop-time">10:30 - 11:15</span>
       </summary>
       <div class="stop-content">
-        <p>Risalita in auto lungo la costa verso nord (Collins Ave / Sunny Isles) con una sosta caffè e bibite al volo in un bar fronte spiaggia, per godersi la brezza dell'oceano e sgranchirsi le gambe.</p>
+        <p>Risalita lungo Collins Ave / Sunny Isles con sosta caffè fronte spiaggia.</p>
         <p class="distance-text">🚗 Spostamento in auto verso nord</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/Newport+Beachside+Hotel+%26+Resort,+16875+Collins+Ave,+Sunny+Isles+Beach,+FL+33160" target="_blank" title="Mappa">📍</a>
@@ -1213,8 +1653,8 @@
         <span class="stop-time">11:30 - 17:00</span>
       </summary>
       <div class="stop-content">
-        <p>Pomeriggio interamente dedicato a uno dei mall più grandi e moderni della Florida. Negozi top brand, installazioni d'arte contemporanea e lo scivolo gigante (The Aventura Slide Tower) per i ragazzi. Pranzo libero all'interno (es. Treats Food Hall o ristoranti dedicati).</p>
-        <p class="distance-text">🚗 Breve tragitto da Sunny Isles + parcheggio gratuito nei garage del mall</p>
+        <p>Negozi, installazioni d'arte e scivolo gigante (The Aventura Slide Tower). Pranzo libero all'interno.</p>
+        <p class="distance-text">🚗 Parcheggio gratuito nei garage del mall</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/Aventura+Mall,+19501+Biscayne+Blvd,+Aventura,+FL+33180" target="_blank" title="Mappa">📍</a>
           <a href="https://aventuramall.com/" target="_blank" title="Sito Ufficiale">🌐</a>
@@ -1228,8 +1668,8 @@
         <span class="stop-time">17:00 - 17:45</span>
       </summary>
       <div class="stop-content">
-        <p>Rientro tranquillo in auto verso South/Mid-Beach prima che il traffico serale si intensifichi.</p>
-        <p class="distance-text">🚗 Spostamento in auto verso sud</p>
+        <p>Rientro in auto verso Mid-Beach.</p>
+        <p class="distance-text">🚗 Spostamento verso sud</p>
       </div>
     </details>
 
@@ -1239,18 +1679,15 @@
         <span class="stop-time">18:00 in poi</span>
       </summary>
       <div class="stop-content">
-        <p>Riconsegna dell'auto e conclusione della giornata in totale relax nel vostro appartamento in Collins Ave, con una comoda cena casalinga.</p>
+        <p>Serata tranquilla al 2615 Collins Ave.</p>
         <p class="distance-text">🏡 In appartamento</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
-        </div>
       </div>
     </details>
   </details>
 
   <!-- GIORNO 3 GENNAIO -->
   <details class="day-container">
-    <summary class="day-summary"><span>⛴️</span> Domenica 3 gen - Water Taxi, Metromover, Hell's Kitchen &amp; Preparazione valigie</summary>
+    <summary class="day-summary"><span>⛴️</span> Domenica 3 gen - Water Taxi, Metromover, Hell's Kitchen &amp; Valigie</summary>
 
     <details class="stop-container">
       <summary class="stop-summary">
@@ -1258,8 +1695,8 @@
         <span class="stop-time">08:00 - 09:30</span>
       </summary>
       <div class="stop-content">
-        <p>Sveglia di buon mattino e camminata rilassante nella zona ovest di South Beach verso il punto di imbarco, godendosi l'aria fresca e il risveglio della baia.</p>
-        <p class="distance-text">🚶 A piedi a South Beach</p>
+        <p>Passeggiata mattutina a South Beach verso il punto di imbarco.</p>
+        <p class="distance-text">🚶 A piedi</p>
       </div>
     </details>
 
@@ -1269,7 +1706,7 @@
         <span class="stop-time">09:45 - 10:30</span>
       </summary>
       <div class="stop-content">
-        <p>Imbarco sul traghetto gratuito che attraversa la Biscayne Bay, regalandovi una vista spettacolare sullo skyline di Miami che si avvicina dal mare. <em>(Nota: trattandosi di domenica, verificare prima della partenza gli orari festivi del servizio, normalmente attivo lun–ven, con Uber o bus come rapida alternativa).</em></p>
+        <p>Traghetto gratuito sulla Biscayne Bay (<em>verificare orari domenicali, altrimenti Uber/bus</em>).</p>
         <p class="distance-text">🚢 Da South Beach a Downtown</p>
       </div>
     </details>
@@ -1280,8 +1717,8 @@
         <span class="stop-time">10:30 - 11:30</span>
       </summary>
       <div class="stop-content">
-        <p>Salite a bordo del Metromover (il trenino sopraelevato gratuito che serpeggia tra i grattacieli). Un'esperienza divertente per i ragazzi che scorre in mezzo ai palazzi di vetro con viste aeree pazzesche.</p>
-        <p class="distance-text">🚝 Trenino sopraelevato gratuito</p>
+        <p>Trenino sopraelevato gratuito tra i grattacieli di Downtown.</p>
+        <p class="distance-text">🚝 Gratuito</p>
       </div>
     </details>
 
@@ -1291,8 +1728,8 @@
         <span class="stop-time">11:30 - 12:30</span>
       </summary>
       <div class="stop-content">
-        <p>Passeggiata all'aperto passando davanti alla spettacolare struttura esterna del Frost Museum of Science e proseguendo sul lungomare della baia fino al Bayside Marketplace.</p>
-        <p class="distance-text">🚶 A piedi all'aperto</p>
+        <p>Passeggiata lungo la baia fino al Bayside Marketplace.</p>
+        <p class="distance-text">🚶 A piedi</p>
       </div>
     </details>
 
@@ -1302,8 +1739,8 @@
         <span class="stop-time">12:30 - 14:00</span>
       </summary>
       <div class="stop-content">
-        <p>Esperienza gastronomica imperdibile nel celebre ristorante di Gordon Ramsay. Un'atmosfera elegante e dinamica nel cuore di Downtown, dove poter gustare piatti iconici come il famoso Beef Wellington.</p>
-        <p class="distance-text">📍 333 Biscayne Blvd Way, Downtown</p>
+        <p>Ristorante di Gordon Ramsay al 333 Biscayne Blvd Way, Downtown Miami.</p>
+        <p class="distance-text">📍 333 Biscayne Blvd Way</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Gordon+Ramsay+Hell%27s+Kitchen%2C+333+Biscayne+Blvd+Way%2C+Miami%2C+FL+33131" target="_blank" title="Mappa">📍</a>
         </div>
@@ -1316,7 +1753,7 @@
         <span class="stop-time">14:00 - 15:00</span>
       </summary>
       <div class="stop-content">
-        <p>Ultimo giro sul battello gratuito per riattraversare la baia e tornare comodamente sul versante di Miami Beach (oppure rientro diretto in Uber).</p>
+        <p>Rientro in battello gratuito o Uber diretto verso Miami Beach.</p>
         <p class="distance-text">🚢 Da Downtown a South Beach</p>
       </div>
     </details>
@@ -1327,11 +1764,8 @@
         <span class="stop-time">15:30 - 17:30</span>
       </summary>
       <div class="stop-content">
-        <p>Rientro con calma nel vostro appartamento in Collins Ave per dedicare il tardo pomeriggio al riordino e alla preparazione delle valigie, chiudendo il viaggio senza corse dell'ultimo minuto.</p>
+        <p>Riordino e preparazione valigie al 2615 Collins Ave.</p>
         <p class="distance-text">🏡 In appartamento</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
-        </div>
       </div>
     </details>
 
@@ -1341,7 +1775,7 @@
         <span class="stop-time">17:30 in poi</span>
       </summary>
       <div class="stop-content">
-        <p>Ultima serata di relax a Miami Beach, godendosi la comodità dell'appartamento e concludendo la vacanza in totale serenità.</p>
+        <p>Ultima serata di relax a Miami Beach.</p>
         <p class="distance-text">🏡 In appartamento</p>
       </div>
     </details>
@@ -1349,7 +1783,7 @@
 
   <!-- GIORNO 4 GENNAIO -->
   <details class="day-container">
-    <summary class="day-summary"><span>✈️</span> Lunedì 4 gen - Ultima mattinata, Pranzo in Diner &amp; Partenza da MIA</summary>
+    <summary class="day-summary"><span>✈️</span> Lunedì 4 gen - Ultima mattinata, Diner &amp; Partenza da MIA</summary>
 
     <details class="stop-container">
       <summary class="stop-summary">
@@ -1357,11 +1791,8 @@
         <span class="stop-time">09:00 - 11:30</span>
       </summary>
       <div class="stop-content">
-        <p>Ultimo risveglio con calma nel vostro appartamento in Collins Ave, completamento dei preparativi, check-out e caricamento definitivo di tutte le valigie a bordo dell'auto.</p>
+        <p>Check-out dal 2615 Collins Ave e carico valigie in auto.</p>
         <p class="distance-text">🏡 In appartamento</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/place/2615+Collins+Ave,+Miami+Beach,+FL+33140" target="_blank" title="Mappa">📍</a>
-        </div>
       </div>
     </details>
 
@@ -1371,8 +1802,8 @@
         <span class="stop-time">11:30 - 12:45</span>
       </summary>
       <div class="stop-content">
-        <p>Storico diner e caffetteria sulla costa nord di Miami Beach, perfetto se vi muovete in quella direzione con l'auto carica.</p>
-        <p class="distance-text">🚗 7300 Collins Ave, Miami Beach</p>
+        <p>7300 Collins Ave, Miami Beach.</p>
+        <p class="distance-text">🚗 North Beach</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/7300+Collins+Ave,+Miami+Beach,+FL+33141" target="_blank" title="Mappa">📍</a>
         </div>
@@ -1385,8 +1816,8 @@
         <span class="stop-time">11:30 - 12:45</span>
       </summary>
       <div class="stop-content">
-        <p>Il celebre diner rosa in stile anni '50 situato a South Beach, ideale se partite dalla zona sud con porzioni enormi e comfort food americano.</p>
-        <p class="distance-text">🚗 157 Collins Ave, Miami Beach</p>
+        <p>157 Collins Ave, Miami Beach.</p>
+        <p class="distance-text">🚗 South Beach</p>
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Big+Pink%2C+157+Collins+Ave%2C+Miami+Beach%2C+FL+33139" target="_blank" title="Mappa">📍</a>
         </div>
@@ -1395,12 +1826,12 @@
 
     <details class="stop-container">
       <summary class="stop-summary">
-        <span class="stop-title"><span>🥞</span> Opzione 3: Pranzo da Jimmy's East Side Diner (Terraferma)</span>
+        <span class="stop-title"><span>🥞</span> Opzione 3: Pranzo da Jimmy's East Side Diner</span>
         <span class="stop-time">11:30 - 12:45</span>
       </summary>
       <div class="stop-content">
-        <p>Il classico diner americano d'altri tempi sulla terraferma, con parcheggio facilissimo e comodissimo se tagliate verso l'interno in direzione dell'aeroporto.</p>
-        <p class="distance-text">🚗 7201 Biscayne Blvd, Miami</p>
+        <p>7201 Biscayne Blvd, Miami (terraferma).</p>
+        <p class="distance-text">🚗 Verso l'aeroporto</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/7201+Biscayne+Blvd,+Miami,+FL+33138" target="_blank" title="Mappa">📍</a>
         </div>
@@ -1413,8 +1844,8 @@
         <span class="stop-time">13:00 - 13:30</span>
       </summary>
       <div class="stop-content">
-        <p>Tragitto in auto verso il 3900 NW 25th St (MIA Rental Car Center), con arrivo programmato per rispettare i tempi ottimali di consegna del veicolo.</p>
-        <p class="distance-text">🚗 Verso MIA Rental Car Center</p>
+        <p>3900 NW 25th St (MIA Rental Car Center).</p>
+        <p class="distance-text">🚗 Verso MIA</p>
         <div class="links">
           <a href="https://www.google.com/maps/place/Miami+International+Airport+Rental+Car+Center,+3900+NW+25th+St,+Miami,+FL+33142" target="_blank" title="Mappa">📍</a>
         </div>
@@ -1427,11 +1858,32 @@
         <span class="stop-time">13:50 in poi</span>
       </summary>
       <div class="stop-content">
-        <p>Arrivo in aeroporto con 3 ore di anticipo esatte. Riconsegna dell'auto al Rental Car Center, navetta gratuita interna per il terminal, disbrigo dei controlli di sicurezza e imbarco per il volo delle 16:50.</p>
+        <p>Arrivo con 3 ore di anticipo, riconsegna auto, navetta per il terminal e imbarco per il volo delle 16:50.</p>
         <p class="distance-text">✈️ Miami International Airport (MIA)</p>
       </div>
     </details>
   </details>
+
+  <script>
+    function showPlan(plan) {
+      const planA = document.getElementById('plan-a');
+      const planB = document.getElementById('plan-b');
+      const btnA = document.getElementById('btn-plan-a');
+      const btnB = document.getElementById('btn-plan-b');
+
+      if (plan === 'A') {
+        planA.classList.remove('hidden');
+        planB.classList.add('hidden');
+        btnA.classList.add('active-a');
+        btnB.classList.remove('active-b');
+      } else {
+        planA.classList.add('hidden');
+        planB.classList.remove('hidden');
+        btnB.classList.add('active-b');
+        btnA.classList.remove('active-a');
+      }
+    }
+  </script>
 
 </body>
 </html>
